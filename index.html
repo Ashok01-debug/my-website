@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0e8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #loginBox, #messageBox {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      display: none;
+    }
+
+    #loginBox {
+      display: block;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px 0;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #8e44ad;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    h2 {
+      color: #8e44ad;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loginBox">
+    <h2>Login for my GF 💖</h2>
+    <input type="text" id="username" placeholder="Username"/><br/>
+    <input type="password" id="password" placeholder="Password"/><br/>
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <div id="messageBox">
+    <h2>I Love You 💕</h2>
+    <p>You're the most special person in my life.</p>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const correctUser = "mygf"; // Change to your preferred username
+      const correctPass = "iloveyou"; // Change to your preferred password
+
+      if (user === correctUser && pass === correctPass) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("messageBox").style.display = "block";
+      } else {
+        document.getElementById("error").textContent = "Wrong username or password!";
+      }
+    }
+  </script>
+
+</body>
+</html>
